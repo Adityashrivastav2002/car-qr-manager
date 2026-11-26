@@ -52,7 +52,7 @@ function CustomerLogin() {
   }
 
   return <main className="customer-login-page">
-    <header className="customer-login-header"><a className="brand" href="/"><span className="brand-icon"><CarFront size={21}/></span><span>parkly<span className="brand-dot">.</span></span></a><span className="login-secure"><ShieldCheck size={15}/> Secure customer access</span></header>
+    <header className="customer-login-header"><a className="brand" href={import.meta.env.BASE_URL}><span className="brand-icon"><CarFront size={21}/></span><span>parkly<span className="brand-dot">.</span></span></a><span className="login-secure"><ShieldCheck size={15}/> Secure customer access</span></header>
     <section className="customer-login-card">
       <div className="login-eyebrow"><span className="eyebrow-line"/> CUSTOMER PORTAL</div>
       {!submitted ? <>
@@ -67,14 +67,14 @@ function CustomerLogin() {
           <button type="submit" className="primary-button login-submit">Continue <ChevronRight size={16}/></button>
         </form>
         <p className="login-privacy"><ShieldCheck size={14}/> Your details are stored on this device for this demo.</p>
-      </> : <div className="login-success" role="status"><div className="login-success-icon"><Check size={24}/></div><h1>You're registered</h1><p>Your vehicle details have been saved. Parkly Auto Care can now help you using your CAS number and mobile.</p><a className="secondary-button" href="/">Back to Parkly</a></div>}
+      </> : <div className="login-success" role="status"><div className="login-success-icon"><Check size={24}/></div><h1>You're registered</h1><p>Your vehicle details have been saved. Parkly Auto Care can now help you using your CAS number and mobile.</p><a className="secondary-button" href={import.meta.env.BASE_URL}>Back to Parkly</a></div>}
     </section>
     <footer className="customer-login-footer">Parkly Auto Care <span>·</span> Customer vehicle access</footer>
   </main>
 }
 
 function App() {
-  if (window.location.pathname.replace(/\/$/, '') === '/customer') return <CustomerLogin />
+  if (window.location.pathname.replace(/\/$/, '').endsWith('/customer') || window.location.pathname.endsWith('/customer.html')) return <CustomerLogin />
   const [customers, setCustomers] = useState(initialCustomers)
   const [query, setQuery] = useState('')
   const [modal, setModal] = useState('')
@@ -122,7 +122,7 @@ function App() {
           <div className="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>VEHICLE</th><th>PHONE NUMBER</th><th>ADDED</th><th>QR CODE</th><th></th></tr></thead><tbody>{filtered.map(c => <tr key={c.id}><td><div className="customer-cell"><div className={`customer-avatar tone-${Math.abs(c.name.charCodeAt(0)) % 5}`}>{c.name.split(' ').map(x => x[0]).slice(0, 2).join('')}</div><div><b>{c.name}</b><small>{c.id}</small></div></div></td><td><b className="plate">{c.car}</b><small className="vehicle-model">{c.model}</small></td><td><span className="phone-cell"><Phone size={13}/>{c.phone}</span></td><td className="date-cell">{c.joined}</td><td><button className="qr-pill" onClick={() => { setSelected(c); setModal('qr') }}><span><QrCode size={13}/></span> View QR</button></td><td><button className="row-menu" onClick={() => { setSelected(c); setModal('details') }} aria-label="View customer"><MoreHorizontal size={17}/></button></td></tr>)}</tbody></table>{filtered.length === 0 && <div className="empty-state"><Search size={21}/><b>No customers found</b><span>Try a different search or add a new customer.</span></div>}</div>
           <div className="table-footer"><span>Showing <b>{filtered.length ? 1 : 0}–{filtered.length}</b> of <b>{customers.length}</b> customers</span><div className="pagination"><button disabled>‹</button><button className="page-current">1</button><button disabled>›</button></div></div>
         </section>
-        <footer className="security-note"><ShieldCheck size={14}/> Customer information is stored securely on this device <span>·</span> <a href="/customer">Customer portal</a><span>·</span><a href="#privacy" onClick={e => { e.preventDefault(); flash('Privacy settings are stored locally') }}>Privacy</a></footer>
+        <footer className="security-note"><ShieldCheck size={14}/> Customer information is stored securely on this device <span>·</span> <a href={`${import.meta.env.BASE_URL}customer.html`}>Customer portal</a><span>·</span><a href="#privacy" onClick={e => { e.preventDefault(); flash('Privacy settings are stored locally') }}>Privacy</a></footer>
       </div>
     </main>
     {notice && <div className="toast"><Check size={16}/>{notice}</div>}
